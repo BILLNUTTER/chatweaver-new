@@ -1,0 +1,23 @@
+import { Router } from 'express';
+import auth from './auth.js';
+import people from './people.js';
+import conversations from './chat/conversations.js';
+import messages from './chat/messages.js';
+import media from './media.js';
+import statuses from './statuses.js';
+import notices from './notices.js';
+import reports from './reports.js';
+import admin from './admin/index.js';
+
+const router = Router();
+router.get('/health', (_req, res) => res.json({ status: 'ok' }));
+router.use('/auth', auth);
+router.use('/admin', admin);
+router.use('/conversations', conversations);
+router.use('/media', media);
+router.use('/statuses', statuses);
+router.use('/reports', reports);
+router.use('/', messages);
+router.use('/', people);
+router.use('/', notices);
+export default router;
